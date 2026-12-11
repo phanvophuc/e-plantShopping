@@ -1,49 +1,22 @@
-
 import React, { useState } from 'react';
-import ProductList from './ProductList';
+import ProductList from './ProductList.jsx';
+import AboutUs from './AboutUs.jsx';
 import './App.css';
-import AboutUs from './AboutUs';
 
-function App() {
-  
-  const [showProductList, setShowProductList] = useState(false);
-
-  const handleGetStartedClick = () => {
-    setShowProductList(true);
-  };
-
-  const handleHomeClick = () => {
-    setShowProductList(false);
-  };
-
-  return (
-    <div className="app-container">
-      <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
-        <div className="background-image"></div>
-        <div className="content">
-         <div className="landing_content">
-         <h1>Welcome To Paradise Nursery</h1>
-          <div className="divider"></div>
-          <p>Where Green Meets Serenity</p>
-         
-          <button className="get-started-button" onClick={handleGetStartedClick}>
-            Get Started
-          </button>
-         </div>
-          <div className="aboutus_container">
-          <AboutUs/>
-          </div>
-          </div>
-
-      </div>
-      <div className={`product-list-container ${showProductList ? 'visible' : ''}`}>
-        <ProductList onHomeClick={handleHomeClick}/>
-      </div>
-    </div>
-  );
+export default function App() {
+  const [page, setPage] = useState('home');
+  function navigate(next) {
+    setPage(next);
+    window.scrollTo(0, 0);
+  }
+  if (page !== 'home') return <ProductList page={page} navigate={navigate} />;
+  return <main className="landing-page">
+    <section className="landing-intro">
+      <span className="eyebrow">Bring nature indoors</span>
+      <h1>Paradise Nursery</h1>
+      <p>Where Green Meets Serenity</p>
+      <button className="primary" onClick={() => navigate('plants')}>Get Started</button>
+    </section>
+    <AboutUs />
+  </main>;
 }
-
-export default App;
-
-
-
